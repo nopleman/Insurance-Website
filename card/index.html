@@ -449,5 +449,74 @@ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
 t.textContent=ios?'사파리 아래쪽 공유 버튼(□↑) → "홈 화면에 추가"를 누르세요.':(/KAKAOTALK|Instagram|NAVER/i.test(navigator.userAgent)?'⋮ 메뉴 → "다른 브라우저로 열기" 후 다시 눌러 주세요.':'브라우저 메뉴(⋮) → "홈 화면에 추가" 또는 "앱 설치"를 누르세요.');w.classList.add('tip')});})();</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a[data-topic]');if(!a)return;var r=document.querySelector('input[name=topic][value="'+a.dataset.topic+'"]');if(r)r.checked=true;});
 document.querySelectorAll('details.sx').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('details.sx').forEach(function(o){if(o!==d)o.open=false})})});</script>
+<!-- ▼ 노플맨 입원치료비 팝업 (</body> 바로 위에 붙여 넣으세요) ▼ -->
+<div id="npPop" class="np-pop" role="dialog" aria-modal="true" aria-labelledby="npPopTitle" hidden>
+  <div class="np-pop__dim" data-np-close></div>
+  <div class="np-pop__box">
+    <button type="button" class="np-pop__x" aria-label="팝업 닫기" data-np-close>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <a class="np-pop__card" href="https://nopleman.netlify.app/hospital/" target="_blank" rel="noopener">
+      <span class="np-pop__tags"><span class="np-pop__new"><i></i>NEW 신담보</span><span class="np-pop__tip">매일 1분 보험 꿀팁</span></span>
+      <span class="np-pop__q">입원일당만 믿었다간 <s>9만원</s></span>
+      <span id="npPopTitle" class="np-pop__title">상해·질병<br><b>입원치료비</b></span>
+      <span class="np-pop__amt">같은 3일 입원, <em>100만원</em></span>
+      <span class="np-pop__sub">며칠이 아니라 어디서·어떤 병으로!<br>2일만 입원해도 가입금액 100%까지</span>
+      <span class="np-pop__btn"><span class="np-pop__shine"></span>1분 정리 보러가기 →</span>
+      <span class="np-pop__note">※ 가입금액 100만원 기준 예시 · 실제 지급은 약관에 따름</span>
+    </a>
+    <div class="np-pop__foot">
+      <label><input type="checkbox" id="npPopToday"> 오늘 하루 보지 않기</label>
+      <button type="button" data-np-close>닫기</button>
+    </div>
+  </div>
+</div>
+<style>
+.np-pop{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all}
+.np-pop[hidden]{display:none}
+.np-pop__dim{position:absolute;inset:0;background:rgba(5,8,18,.72);animation:npFade .3s both}
+.np-pop__box{position:relative;width:100%;max-width:360px;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.5);animation:npUp .5s cubic-bezier(.2,.9,.3,1.2) both}
+.np-pop__x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.np-pop__card{display:flex;flex-direction:column;gap:12px;padding:30px 26px 22px;background:radial-gradient(120% 80% at 50% 0%,#1A3A8F 0%,#071026 70%);color:#EEF3FF;text-decoration:none;text-align:left}
+.np-pop__tags{display:flex;gap:6px;flex-wrap:wrap}
+.np-pop__new{display:inline-flex;align-items:center;gap:6px;background:#FFD43B;color:#071026;font-size:13px;font-weight:900;padding:4px 10px;border-radius:6px}
+.np-pop__new i{width:6px;height:6px;border-radius:50%;background:#FF3B5C;animation:npBlink 1s steps(1) infinite}
+.np-pop__tip{border:1px solid #3B5BA8;color:#CFE0FF;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.np-pop__q{font-size:15px;color:#A9B6D3;font-weight:700;margin-top:4px}
+.np-pop__q s{color:#EEF3FF;text-decoration-color:#FF3B5C;text-decoration-thickness:3px}
+.np-pop__title{font-size:30px;font-weight:900;line-height:1.15;letter-spacing:-.02em}
+.np-pop__title b{display:inline-block;font-size:46px;background:linear-gradient(90deg,#FFD43B 0%,#FFF6C8 45%,#FFD43B 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:npShine 3s linear infinite}
+.np-pop__amt{font-size:20px;font-weight:900}
+.np-pop__amt em{font-style:normal;font-size:30px;color:#FFD43B}
+.np-pop__sub{font-size:14px;line-height:1.6;color:#C9D4EA}
+.np-pop__btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:6px;border-radius:14px;background:#FF3B5C;color:#fff;font-size:17px;font-weight:900;animation:npPulse 2s ease-in-out infinite}
+.np-pop__shine{position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:npSweep 2.4s ease-in-out infinite}
+.np-pop__note{font-size:11px;color:#8D9BBA}
+.np-pop__foot{display:flex;justify-content:space-between;align-items:center;background:#0B1530;padding:10px 16px;font-size:13px;color:#A9B6D3}
+.np-pop__foot label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:36px}
+.np-pop__foot button{border:0;background:none;color:#EEF3FF;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;padding:0 6px}
+@keyframes npFade{from{opacity:0}to{opacity:1}}
+@keyframes npUp{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes npBlink{50%{opacity:.2}}
+@keyframes npShine{to{background-position:-200% 0}}
+@keyframes npPulse{50%{transform:scale(1.03)}}
+@keyframes npSweep{0%{left:-40%}60%,100%{left:120%}}
+@media (prefers-reduced-motion:reduce){.np-pop *{animation:none!important}}
+</style>
+<script>
+(function(){
+  var KEY='npPopHideUntil', pop=document.getElementById('npPop'); if(!pop) return;
+  try{ var until=+localStorage.getItem(KEY); if(until && Date.now()<until) return; }catch(e){}
+  setTimeout(function(){ pop.hidden=false; }, 600);
+  function close(){
+    try{ if(document.getElementById('npPopToday').checked){ var d=new Date(); d.setHours(23,59,59,999); localStorage.setItem(KEY,String(d.getTime())); } }catch(e){}
+    pop.hidden=true;
+  }
+  pop.querySelectorAll('[data-np-close]').forEach(function(el){ el.addEventListener('click', close); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !pop.hidden) close(); });
+})();
+</script>
+<!-- ▲ 노플맨 입원치료비 팝업 끝 ▲ -->
+
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="9cace130-3caa-41fe-ae2a-41e1b0477049" data-app-host="app.netlify.com" data-account-tier="personal"></script>
